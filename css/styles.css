@@ -3246,7 +3246,7 @@ body {
         0 0 10px rgba(49, 140, 255, 0.85),
         0 0 22px rgba(49, 140, 255, 0.40);
 
-    transition: transform 0.28s linear;
+    will-change: transform;
 }
 
 @keyframes splashLogoIn {
