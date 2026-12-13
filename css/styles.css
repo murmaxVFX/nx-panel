@@ -1,0 +1,3276 @@
+/* ================================= */
+/* RESET */
+/* ================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background:
+        radial-gradient(
+            circle at 15% 0%,
+            rgba(25, 100, 180, 0.20),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(10, 70, 150, 0.14),
+            transparent 42%
+        ),
+        #05080d;
+
+    color: #e6edf7;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    overflow: hidden;
+}
+
+
+/* ================================= */
+/* APP */
+/* ================================= */
+
+.app {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 28, 43, 0.90),
+            rgba(3, 7, 13, 0.96)
+        );
+}
+
+
+/* ================================= */
+/* HEADER */
+/* ================================= */
+
+.header {
+    width: 100%;
+
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(25, 45, 70, 0.36),
+            rgba(5, 10, 18, 0.10)
+        );
+
+    border-bottom: 1px solid rgba(120, 170, 220, 0.10);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* ================================= */
+/* LOGO */
+/* ================================= */
+
+.logo {
+    position: relative;
+
+    z-index: 1;
+
+    cursor: pointer;
+
+    -webkit-user-select: none;
+
+    user-select: none;
+
+    animation:
+        logoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+        logoGlow 3.6s ease-in-out 0.9s infinite;
+
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: -1.8px;
+
+    color: #f4f8ff;
+
+    text-shadow:
+        0 0 18px rgba(55, 150, 255, 0.45),
+        0 0 35px rgba(20, 110, 230, 0.20);
+}
+
+
+/* маленькое свечение под логотипом */
+
+.logo::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -8px;
+
+    width: 22px;
+
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    background: #318cff;
+
+    box-shadow:
+        0 0 8px rgba(49, 140, 255, 0.8),
+        0 0 16px rgba(49, 140, 255, 0.35);
+
+    animation: logoLine 3.6s ease-in-out infinite;
+}
+
+.logo:hover {
+    transform: scale(1.08);
+}
+
+.logo:active {
+    transform: scale(0.94);
+}
+
+.logo.is-pop {
+    animation:
+        logoPop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1),
+        logoGlow 3.6s ease-in-out infinite;
+}
+
+
+/* блик, пробегающий по буквам */
+
+.logo::before {
+    content: attr(data-text);
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    color: transparent;
+
+    text-shadow: none;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.95) 50%,
+            transparent 60%
+        )
+        200% 0 / 250% 100% no-repeat;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    animation: logoShine 4.8s ease-in-out 1.2s infinite;
+}
+
+
+/* мерцающие искры у логотипа */
+
+.logo-spark {
+    position: absolute;
+
+    width: 7px;
+
+    height: 7px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff 0,
+            rgba(180, 220, 255, 0.9) 35%,
+            rgba(120, 190, 255, 0) 72%
+        );
+
+    -webkit-clip-path:
+        polygon(
+            50% 0, 62% 38%, 100% 50%, 62% 62%,
+            50% 100%, 38% 62%, 0 50%, 38% 38%
+        );
+
+    clip-path:
+        polygon(
+            50% 0, 62% 38%, 100% 50%, 62% 62%,
+            50% 100%, 38% 62%, 0 50%, 38% 38%
+        );
+
+    animation: logoSpark 3s ease-in-out infinite;
+}
+
+.logo-spark.s1 {
+    top: -7px;
+
+    right: -9px;
+
+    animation-delay: 0.4s;
+}
+
+.logo-spark.s2 {
+    bottom: -1px;
+
+    left: -10px;
+
+    width: 5px;
+
+    height: 5px;
+
+    animation-delay: 1.7s;
+}
+
+
+/* мягкое свечение за логотипом */
+
+.header::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 150px;
+
+    height: 64px;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            closest-side,
+            rgba(49, 140, 255, 0.24),
+            rgba(49, 140, 255, 0)
+        );
+
+    animation: logoHalo 3.6s ease-in-out infinite;
+}
+
+@keyframes logoIn {
+    from {
+        opacity: 0;
+        transform: scale(0.55) translateY(8px);
+        filter: blur(6px);
+        letter-spacing: 6px;
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+        letter-spacing: -1.8px;
+    }
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 18px rgba(55, 150, 255, 0.45),
+            0 0 35px rgba(20, 110, 230, 0.20);
+    }
+
+    50% {
+        text-shadow:
+            0 0 22px rgba(80, 170, 255, 0.85),
+            0 0 46px rgba(30, 120, 240, 0.45),
+            0 0 70px rgba(20, 100, 220, 0.20);
+    }
+}
+
+@keyframes logoLine {
+    0%, 100% {
+        width: 22px;
+        opacity: 0.8;
+    }
+
+    50% {
+        width: 40px;
+        opacity: 1;
+    }
+}
+
+@keyframes logoShine {
+    0% {
+        background-position: 200% 0;
+    }
+
+    45%, 100% {
+        background-position: -100% 0;
+    }
+}
+
+@keyframes logoSpark {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(90deg);
+    }
+}
+
+@keyframes logoHalo {
+    0%, 100% {
+        opacity: 0.55;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+@keyframes logoPop {
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.28) rotate(-4deg);
+        text-shadow:
+            0 0 26px rgba(120, 190, 255, 1),
+            0 0 60px rgba(40, 130, 255, 0.7);
+    }
+
+    60% {
+        transform: scale(0.94) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ================================= */
+/* TABS */
+/* ================================= */
+
+.tabs {
+    position: relative;
+
+    width: 100%;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: stretch;
+
+    padding: 4px;
+
+    gap: 4px;
+
+    background:
+        rgba(3, 8, 15, 0.62);
+
+    border-bottom: 1px solid rgba(100, 150, 210, 0.10);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* ================================= */
+/* TAB */
+/* ================================= */
+
+.tab {
+    position: relative;
+
+    z-index: 1;
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 34px;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #68788d;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+.tab:hover {
+    color: #b8cbe0;
+
+    background:
+        rgba(60, 120, 190, 0.08);
+}
+
+
+.tab.active {
+    color: #eef6ff;
+
+    background: transparent;
+}
+
+
+/* скользящая плашка активной вкладки */
+
+.tab-indicator {
+    position: absolute;
+
+    top: 4px;
+
+    height: 34px;
+
+    left: 4px;
+
+    right: 100%;
+
+    z-index: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(100, 165, 230, 0.20);
+
+    border-radius: 8px;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(55, 120, 190, 0.20),
+            rgba(25, 70, 125, 0.10)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 4px 14px rgba(0, 70, 150, 0.10);
+
+    transition:
+        left 0.40s cubic-bezier(0.3, 1.2, 0.4, 1),
+        right 0.40s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.tab-indicator.go-right {
+    transition:
+        left 0.46s cubic-bezier(0.3, 1.1, 0.4, 1) 0.05s,
+        right 0.30s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.tab-indicator.go-left {
+    transition:
+        left 0.30s cubic-bezier(0.3, 1.25, 0.4, 1),
+        right 0.46s cubic-bezier(0.3, 1.1, 0.4, 1) 0.05s;
+}
+
+.tab-indicator.no-anim {
+    transition: none;
+}
+
+
+/* активная синяя линия */
+
+.tab.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 24%;
+
+    right: 24%;
+
+    bottom: 1px;
+
+    height: 2px;
+
+    border-radius: 4px;
+
+    background: #318cff;
+
+    box-shadow:
+        0 0 8px rgba(49, 140, 255, 0.75),
+        0 0 15px rgba(49, 140, 255, 0.25);
+
+    transform-origin: center;
+
+    animation: tabLineGrow 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.18s both;
+}
+
+@keyframes tabLineGrow {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+
+/* ================================= */
+/* CONTENT */
+/* ================================= */
+
+.content {
+    flex: 1;
+
+    min-height: 0;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.tab-content {
+    display: none;
+
+    width: 100%;
+
+    height: 100%;
+
+    padding: 12px;
+
+    overflow: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(80, 130, 180, 0.35)
+        transparent;
+}
+
+
+.tab-content.active {
+    display: block;
+
+    animation: tabContentIn 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes tabContentIn {
+    from {
+        opacity: 0;
+        transform: translateX(var(--tab-shift, 12px));
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ================================= */
+/* SCROLLBAR */
+/* ================================= */
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+
+    background:
+        rgba(80, 130, 180, 0.30);
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background:
+        rgba(90, 150, 220, 0.50);
+}
+
+
+/* ================================= */
+/* TEXT INPUT ROW */
+/* ================================= */
+
+.input-row {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+/* ================================= */
+/* TEXT INPUT */
+/* ================================= */
+
+.text-input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 32px;
+
+    padding: 0 11px;
+
+    border: 1px solid rgba(120, 160, 200, 0.17);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(45, 60, 78, 0.48),
+            rgba(15, 23, 34, 0.68)
+        );
+
+    color: #e5edf7;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 12px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 4px 15px rgba(0, 0, 0, 0.15);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+
+
+.text-input::placeholder {
+    color: #647488;
+}
+
+
+.text-input:hover {
+    border-color:
+        rgba(110, 160, 215, 0.27);
+}
+
+
+.text-input:focus {
+    border-color:
+        rgba(60, 145, 235, 0.55);
+
+    background:
+        rgba(24, 39, 57, 0.78);
+
+    box-shadow:
+        0 0 0 2px rgba(45, 135, 230, 0.08),
+        0 5px 18px rgba(0, 70, 150, 0.12);
+}
+
+
+/* ================================= */
+/* APPLY BUTTON */
+/* ================================= */
+
+.action-button {
+    flex-shrink: 0;
+
+    height: 32px;
+
+    padding: 0 15px;
+
+    border: 1px solid rgba(90, 155, 220, 0.30);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(50, 120, 195, 0.42),
+            rgba(25, 75, 135, 0.38)
+        );
+
+    color: #e8f3ff;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 14px rgba(0, 80, 160, 0.14);
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.action-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(65, 140, 220, 0.52),
+            rgba(30, 90, 155, 0.48)
+        );
+
+    border-color:
+        rgba(90, 165, 235, 0.45);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 5px 18px rgba(0, 90, 180, 0.20);
+}
+
+
+.action-button:active {
+    transform: scale(0.98);
+
+    background:
+        rgba(30, 80, 135, 0.55);
+}
+
+
+/* ================================= */
+/* FONT SIZE */
+/* ================================= */
+
+.font-size-row {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 9px;
+}
+
+
+.font-size-fields {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.font-size-field {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+.font-size-label {
+    flex-shrink: 0;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    color: #718297;
+}
+
+
+.font-size-input {
+    width: 62px;
+
+    height: 26px;
+
+    padding: 0 7px;
+
+    border: 1px solid rgba(100, 145, 190, 0.16);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        rgba(18, 29, 43, 0.70);
+
+    color: #dce8f6;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 11px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+
+.font-size-input:hover {
+    border-color:
+        rgba(100, 155, 215, 0.28);
+}
+
+
+.font-size-input:focus {
+    border-color:
+        rgba(60, 145, 235, 0.50);
+
+    background:
+        rgba(25, 42, 61, 0.82);
+}
+
+
+.font-size-input::-webkit-inner-spin-button,
+.font-size-input::-webkit-outer-spin-button {
+    opacity: 0.45;
+}
+
+
+/* ================================= */
+/* FREEZE FRAME BUTTON */
+/* ================================= */
+
+.freeze-button {
+    flex-shrink: 0;
+
+    height: 26px;
+
+    padding: 0 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    border: 1px solid rgba(90, 155, 220, 0.30);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(50, 120, 195, 0.42),
+            rgba(25, 75, 135, 0.38)
+        );
+
+    color: #e8f3ff;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 14px rgba(0, 80, 160, 0.14);
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.freeze-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(65, 140, 220, 0.52),
+            rgba(30, 90, 155, 0.48)
+        );
+
+    border-color:
+        rgba(90, 165, 235, 0.45);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 5px 18px rgba(0, 90, 180, 0.20);
+}
+
+
+.freeze-button:active {
+    transform: scale(0.97);
+
+    background:
+        rgba(30, 80, 135, 0.55);
+}
+
+
+.freeze-button:disabled {
+    cursor: default;
+
+    opacity: 0.45;
+
+    filter: grayscale(0.4);
+}
+
+
+.freeze-button:disabled:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(50, 120, 195, 0.42),
+            rgba(25, 75, 135, 0.38)
+        );
+
+    border-color:
+        rgba(90, 155, 220, 0.30);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 14px rgba(0, 80, 160, 0.14);
+}
+
+
+.freeze-icon {
+    flex-shrink: 0;
+
+    width: 12px;
+
+    height: 12px;
+
+    stroke: #cfe6ff;
+
+    stroke-width: 2.4;
+
+    stroke-linecap: round;
+
+    fill: none;
+
+    filter:
+        drop-shadow(
+            0 0 2px rgba(120, 190, 255, 0.55)
+        );
+}
+
+
+/* ================================= */
+/* SECTION TITLE */
+/* ================================= */
+
+.section-title {
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #718297;
+
+    white-space: nowrap;
+}
+
+
+/* ================================= */
+/* ADD LAYERS */
+/* ================================= */
+
+.add-layers-section {
+    width: 100%;
+
+    margin-top: 11px;
+
+    padding: 9px;
+
+    border: 1px solid rgba(100, 150, 200, 0.13);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 52, 72, 0.38),
+            rgba(11, 18, 28, 0.64)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 25px rgba(0, 0, 0, 0.14);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+.add-layers-section .section-title {
+    margin-bottom: 8px;
+}
+
+
+/* ================================= */
+/* LAYER BUTTONS */
+/* ================================= */
+
+.layer-buttons {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 5px;
+}
+
+
+.layer-button {
+    height: 29px;
+
+    min-width: 0;
+
+    padding: 0 5px;
+
+    border: 1px solid rgba(100, 150, 200, 0.15);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(39, 55, 73, 0.58),
+            rgba(19, 29, 42, 0.72)
+        );
+
+    color: #9fb2c8;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        color 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.layer-button:hover {
+    color: #dcecff;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(48, 83, 120, 0.60),
+            rgba(22, 48, 78, 0.70)
+        );
+
+    border-color:
+        rgba(80, 155, 225, 0.35);
+
+    box-shadow:
+        0 4px 15px rgba(0, 80, 160, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+.layer-button:active {
+    transform: scale(0.97);
+
+    background:
+        rgba(28, 70, 115, 0.70);
+}
+
+
+/* ================================= */
+/* ALIGN + ANCHOR */
+/* ================================= */
+
+.tools-row {
+    width: 100%;
+
+    display: flex;
+
+    align-items: stretch;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+
+/* ================================= */
+/* GLASS SECTIONS */
+/* ================================= */
+
+.align-section,
+.anchor-section {
+    border: 1px solid rgba(100, 150, 200, 0.13);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 52, 72, 0.38),
+            rgba(11, 18, 28, 0.64)
+        );
+
+    padding: 9px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 25px rgba(0, 0, 0, 0.14);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+.align-section {
+    flex: 1.65;
+
+    min-width: 0;
+}
+
+
+.anchor-section {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* ================================= */
+/* ALIGN HEADER */
+/* ================================= */
+
+.section-header {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 6px;
+
+    margin-bottom: 8px;
+}
+
+
+/* ================================= */
+/* SELECT */
+/* ================================= */
+
+.align-select {
+    width: 103px;
+
+    height: 27px;
+
+    padding: 0 7px;
+
+    border: 1px solid rgba(100, 155, 210, 0.20);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        rgba(20, 34, 50, 0.78);
+
+    color: #b9cce0;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 10px;
+
+    cursor: pointer;
+}
+
+
+.align-select:hover {
+    border-color:
+        rgba(80, 150, 220, 0.36);
+}
+
+
+.align-select:focus {
+    border-color:
+        rgba(60, 145, 235, 0.50);
+}
+
+
+/* ================================= */
+/* ALIGN BUTTONS */
+/* ================================= */
+
+.align-buttons {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 5px;
+}
+
+
+.align-button {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    min-width: 0;
+
+    padding: 4px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(100, 150, 200, 0.13);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(39, 55, 73, 0.54),
+            rgba(17, 27, 39, 0.72)
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.align-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(50, 80, 112, 0.62),
+            rgba(20, 42, 68, 0.76)
+        );
+
+    border-color:
+        rgba(80, 155, 225, 0.32);
+}
+
+
+.align-button:active {
+    transform: scale(0.96);
+
+    background:
+        rgba(25, 65, 105, 0.75);
+}
+
+
+.align-button svg {
+    width: 100%;
+
+    height: 100%;
+
+    max-width: 30px;
+
+    max-height: 30px;
+}
+
+
+/* ================================= */
+/* ALIGN ICONS */
+/* ================================= */
+
+.icon-object {
+    fill: #d8e5f3;
+}
+
+
+.icon-accent {
+    stroke: #3195ff;
+
+    stroke-width: 2.5;
+
+    stroke-linecap: square;
+
+    fill: none;
+
+    filter:
+        drop-shadow(
+            0 0 2px rgba(49, 149, 255, 0.45)
+        );
+}
+
+
+/* ================================= */
+/* ANCHOR POINT */
+/* ================================= */
+
+.anchor-section {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.anchor-section .section-title {
+    margin-bottom: 8px;
+}
+
+
+/* ================================= */
+/* ANCHOR GRID */
+/* ================================= */
+
+.anchor-grid {
+    flex: 1;
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    grid-template-rows:
+        repeat(3, 1fr);
+
+    gap: 5px;
+}
+
+
+/* ================================= */
+/* ANCHOR BUTTON */
+/* ================================= */
+
+.anchor-button {
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(100, 150, 200, 0.14);
+
+    border-radius: 50%;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(43, 57, 73, 0.58),
+            rgba(20, 29, 41, 0.76)
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.anchor-button span {
+    display: block;
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #61758a;
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+.anchor-button:hover {
+    background:
+        rgba(45, 85, 125, 0.55);
+
+    border-color:
+        rgba(75, 150, 225, 0.35);
+}
+
+
+.anchor-button:hover span {
+    background: #a8c8e8;
+
+    box-shadow:
+        0 0 7px rgba(70, 155, 230, 0.40);
+}
+
+
+.anchor-button.active {
+    background:
+        radial-gradient(
+            circle,
+            rgba(50, 110, 175, 0.35),
+            rgba(25, 45, 67, 0.65)
+        );
+
+    border-color:
+        rgba(70, 155, 230, 0.35);
+
+    box-shadow:
+        inset 0 0 12px rgba(40, 125, 215, 0.10),
+        0 0 10px rgba(30, 110, 200, 0.08);
+}
+
+
+.anchor-button.active span {
+    width: 7px;
+
+    height: 7px;
+
+    background: #a9d3ff;
+
+    box-shadow:
+        0 0 7px rgba(80, 165, 240, 0.65),
+        0 0 14px rgba(50, 135, 225, 0.25);
+}
+
+
+.anchor-button:active {
+    transform: scale(0.94);
+}
+
+
+/* ================================= */
+/* EMPTY CURVES TAB */
+/* ================================= */
+
+.empty-tab {
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 180px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.empty-tab-logo {
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing: -1.5px;
+
+    color: rgba(180, 215, 245, 0.45);
+
+    margin-bottom: 10px;
+}
+
+
+.empty-tab-title {
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #667b91;
+}
+
+
+.empty-tab-text {
+    margin-top: 7px;
+
+    color: #45576b;
+
+    font-size: 10px;
+}
+
+
+/* ================================= */
+/* NARROW PANEL */
+/* ================================= */
+
+@media (max-width: 350px) {
+
+
+    .header {
+        height: 52px;
+    }
+
+
+    .logo {
+        font-size: 23px;
+    }
+
+
+    .tabs {
+        height: 40px;
+
+        padding: 3px;
+    }
+
+
+    .tab {
+        height: 34px;
+
+        font-size: 9px;
+    }
+
+
+    .tab-content {
+        padding: 8px;
+    }
+
+
+    .font-size-row {
+        gap: 6px;
+
+        margin-top: 8px;
+    }
+
+
+    .font-size-fields {
+        gap: 9px;
+    }
+
+
+    .font-size-field {
+        gap: 5px;
+    }
+
+
+    .font-size-input {
+        width: 55px;
+
+        height: 25px;
+
+        font-size: 10px;
+    }
+
+
+    .freeze-button {
+        height: 25px;
+
+        padding: 0 7px;
+
+        font-size: 8px;
+    }
+
+
+    .freeze-icon {
+        width: 10px;
+
+        height: 10px;
+    }
+
+
+    .add-layers-section {
+        padding: 7px;
+
+        margin-top: 8px;
+    }
+
+
+    .layer-buttons {
+        gap: 4px;
+    }
+
+
+    .layer-button {
+        height: 27px;
+
+        font-size: 8px;
+    }
+
+
+    .tools-row {
+        gap: 5px;
+
+        margin-top: 8px;
+    }
+
+
+    .align-section,
+    .anchor-section {
+        padding: 7px;
+    }
+
+
+    .section-title {
+        font-size: 9px;
+    }
+
+
+    .align-select {
+        width: 88px;
+
+        height: 25px;
+
+        font-size: 9px;
+    }
+
+
+    .align-buttons {
+        gap: 4px;
+    }
+
+
+    .align-button {
+        padding: 3px;
+
+        border-radius: 6px;
+    }
+
+
+    .align-button svg {
+        max-width: 25px;
+
+        max-height: 25px;
+    }
+
+
+    .anchor-grid {
+        gap: 4px;
+    }
+
+}
+
+
+/* ================================= */
+/* VERY NARROW PANEL */
+/* ================================= */
+
+@media (max-width: 300px) {
+
+
+    .freeze-button span {
+        display: none;
+    }
+
+
+    .freeze-button {
+        padding: 0 8px;
+    }
+
+}
+
+/* ================================= */
+/* CURVES: VALUE / SPEED SWITCH */
+/* ================================= */
+
+.curves-switch {
+    width: 100%;
+
+    display: flex;
+
+    gap: 3px;
+
+    padding: 3px;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 12px;
+
+    background:
+        rgba(6, 9, 14, 0.78);
+
+    box-shadow:
+        inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+
+.curves-switch-button {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 28px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #7d8794;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+.curves-switch-button:hover {
+    color: #c4ccd8;
+}
+
+
+.curves-switch-button.active {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6a9bff,
+            #3f6fe3
+        );
+
+    text-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.25);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 0 14px rgba(65, 115, 255, 0.35);
+}
+
+
+/* ================================= */
+/* CURVES: PANELS */
+/* ================================= */
+
+.curves-panel {
+    display: none;
+}
+
+
+.curves-panel.active {
+    display: block;
+}
+
+
+.curves-section {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 9px;
+
+    border: 1px solid rgba(100, 150, 200, 0.13);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 52, 72, 0.38),
+            rgba(11, 18, 28, 0.64)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 25px rgba(0, 0, 0, 0.14);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+.curves-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 5px;
+}
+
+
+/* ================================= */
+/* CURVES: BUTTON */
+/* ================================= */
+
+.curve-button {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1.05;
+
+    min-width: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(38, 44, 52, 0.78),
+            rgba(19, 23, 29, 0.88)
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.1s ease;
+}
+
+
+.curve-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(74, 42, 24, 0.86),
+            rgba(40, 23, 15, 0.92)
+        );
+
+    border-color:
+        rgba(255, 140, 70, 0.32);
+}
+
+
+.curve-button:active {
+    transform: scale(0.96);
+}
+
+
+/* короткая вспышка после успешного применения */
+
+.curve-button.applied {
+    border-color:
+        rgba(255, 150, 80, 0.80);
+
+    box-shadow:
+        inset 0 0 12px rgba(255, 120, 50, 0.18),
+        0 0 12px rgba(255, 120, 50, 0.35);
+}
+
+
+/* ================================= */
+/* CURVES: ICON */
+/* ================================= */
+
+.curve-icon {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+}
+
+
+.curve-path,
+.curve-speed {
+    fill: none;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.curve-path {
+    stroke: #ff6b2c;
+}
+
+
+.curve-speed {
+    stroke: #5b8dff;
+}
+
+
+.curve-handle {
+    stroke: rgba(255, 255, 255, 0.30);
+
+    stroke-width: 1;
+
+    fill: none;
+}
+
+
+.curve-dot {
+    fill: #f2f5f8;
+}
+
+
+.curve-key {
+    fill: rgba(255, 255, 255, 0.55);
+}
+
+
+/* ================================= */
+/* CURVES: NAME ON HOVER */
+/* ================================= */
+
+.curve-label {
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 5px;
+
+    text-align: center;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
+
+    white-space: nowrap;
+
+    color: #ffb583;
+
+    opacity: 0;
+
+    transform: translateY(2px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+.curve-button:hover .curve-label {
+    opacity: 1;
+
+    transform: none;
+}
+
+
+/* ================================= */
+/* CURVES: HINT */
+/* ================================= */
+
+.curves-hint {
+    margin-top: 12px;
+
+    text-align: center;
+
+    color: #45576b;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+@media (max-width: 350px) {
+
+    .curves-section {
+        padding: 7px;
+
+        margin-top: 8px;
+    }
+
+
+    .curves-grid {
+        gap: 4px;
+    }
+
+
+    .curve-label {
+        font-size: 7px;
+
+        letter-spacing: 0;
+
+        bottom: 4px;
+    }
+
+}
+
+
+@media (max-width: 290px) {
+
+    .curve-label {
+        font-size: 6px;
+
+        bottom: 4px;
+    }
+
+}
+
+
+/* ================================= */
+/* ICONS TAB */
+/* ================================= */
+
+/* ================================= */
+/* ИМПОРТ PNG-ИКОНКИ (drag & drop) */
+/* ================================= */
+
+.import-icon-zone {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 2px;
+
+    margin-bottom: 14px;
+
+    padding: 16px 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    border: 1.5px dashed rgba(255, 255, 255, 0.14);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(32, 37, 45, 0.75),
+            rgba(15, 18, 23, 0.85)
+        );
+
+    cursor: pointer;
+
+    text-align: center;
+
+    user-select: none;
+
+    transition:
+        border-color 0.18s ease,
+        border-style 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+.import-icon-zone:hover {
+    border-color:
+        rgba(120, 175, 235, 0.38);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(30, 55, 85, 0.70),
+            rgba(15, 24, 36, 0.9)
+        );
+}
+
+
+.import-icon-zone.dragover {
+    border-style: solid;
+
+    border-color:
+        rgba(90, 165, 235, 0.85);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(35, 85, 135, 0.55),
+            rgba(15, 30, 48, 0.92)
+        );
+
+    box-shadow:
+        inset 0 0 0 1px rgba(90, 165, 235, 0.25),
+        0 0 22px rgba(49, 140, 255, 0.28);
+}
+
+
+.import-icon-zone.applied {
+    border-style: solid;
+
+    border-color:
+        rgba(110, 225, 155, 0.75);
+
+    box-shadow:
+        0 0 18px rgba(90, 220, 140, 0.30);
+}
+
+
+.import-icon-arrow {
+    width: 19px;
+
+    height: 19px;
+
+    stroke: #bcd4f2;
+
+    stroke-width: 2.3;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    fill: none;
+
+    pointer-events: none;
+
+    transition: stroke 0.18s ease;
+}
+
+
+.import-icon-zone.dragover .import-icon-arrow,
+.import-icon-zone.applied .import-icon-arrow {
+    stroke: #eaf6ff;
+}
+
+
+.import-icon-label {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
+
+    color: #eaf2fc;
+
+    pointer-events: none;
+}
+
+
+.import-icon-hint {
+    font-size: 9px;
+
+    color: #6f8bb3;
+
+    pointer-events: none;
+}
+
+.icons-section {
+    margin-top: 16px;
+}
+
+.icons-section:first-child {
+    margin-top: 14px;
+}
+
+.icons-section-title {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    color: #6f8bb3;
+}
+
+.icons-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 5px;
+}
+
+/* ================================= */
+/* ICONS: BUTTON (сама кнопка = превью) */
+/* ================================= */
+
+.icon-button {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    min-width: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(38, 44, 52, 0.78),
+            rgba(19, 23, 29, 0.88)
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.1s ease;
+}
+
+
+.icon-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(30, 65, 110, 0.75),
+            rgba(15, 30, 48, 0.9)
+        );
+
+    border-color:
+        rgba(90, 165, 235, 0.38);
+}
+
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+
+.icon-button.applied {
+    border-color:
+        rgba(90, 165, 235, 0.85);
+
+    box-shadow:
+        inset 0 0 12px rgba(49, 140, 255, 0.20),
+        0 0 12px rgba(49, 140, 255, 0.38);
+}
+
+
+.icon-png {
+    display: block;
+
+    width: 62%;
+
+    height: 62%;
+
+    object-fit: contain;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    opacity: 0.86;
+
+    transition: opacity 0.15s ease;
+}
+
+
+.icon-button:hover .icon-png {
+    opacity: 1;
+}
+
+
+/* название по центру при наведении */
+
+.icon-name-tip {
+    position: absolute;
+
+    left: 3px;
+
+    right: 3px;
+
+    bottom: 3px;
+
+    text-align: center;
+
+    font-size: 7px;
+
+    font-weight: 600;
+
+    line-height: 1.15;
+
+    letter-spacing: 0.1px;
+
+    color: #9fc4f2;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(8, 14, 22, 0.92) 45%,
+            transparent
+        );
+
+    padding-top: 8px;
+
+    transition: opacity 0.15s ease;
+}
+
+
+.icon-button:hover .icon-name-tip {
+    opacity: 1;
+}
+
+
+.icons-empty {
+    padding: 16px 4px;
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: #45576b;
+}
+
+
+@media (max-width: 350px) {
+
+    .import-icon-zone {
+        padding: 12px 8px;
+
+        margin-bottom: 10px;
+    }
+
+    .import-icon-arrow {
+        width: 16px;
+
+        height: 16px;
+    }
+
+    .import-icon-label {
+        font-size: 11px;
+    }
+
+    .import-icon-hint {
+        font-size: 8px;
+    }
+
+    .icons-grid {
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 4px;
+    }
+
+}
+
+
+
+/* ================================= */
+/* ICONS: ПАПКА С ИКОНКАМИ */
+/* ================================= */
+
+.icons-folder-box {
+    margin-bottom: 8px;
+    padding: 8px;
+
+    border: 1px solid rgba(90, 150, 230, 0.25);
+    border-radius: 8px;
+
+    background: rgba(15, 30, 50, 0.55);
+}
+
+.icons-folder-title {
+    margin-bottom: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+
+    color: #8fb4e6;
+}
+
+.icons-folder-path {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+
+    border-radius: 6px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    color: #c9d8ee;
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: rtl;
+    text-align: left;
+}
+
+.icons-folder-path.warning {
+    color: #ffb27a;
+}
+
+.icons-folder-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.icons-folder-buttons .action-button {
+    flex: 1;
+    min-width: 0;
+}
+
+.icons-folder-reset {
+    opacity: 0.8;
+}
+
+
+/* ================================= */
+/* WEATHER TAB */
+/* ================================= */
+
+.weather-field-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.weather-field-label {
+    font-size: 11px;
+
+    color: #8fa6c4;
+
+    white-space: nowrap;
+}
+
+.weather-field-row .text-input {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.weather-hint {
+    margin-bottom: 14px;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    color: #5a6e8a;
+}
+
+.weather-generate-button {
+    width: 100%;
+}
+
+.weather-file-button {
+    margin-top: 10px;
+}
+
+.weather-status {
+    white-space: pre-line;
+
+    margin-top: 12px;
+
+    padding: 8px 10px;
+
+    border-radius: 7px;
+
+    background: rgba(90, 155, 220, 0.10);
+
+    border: 1px solid rgba(90, 155, 220, 0.22);
+
+    font-size: 11px;
+
+    color: #cfe0f6;
+
+    line-height: 1.5;
+}
+
+.weather-status.is-error {
+    background: rgba(220, 90, 90, 0.10);
+
+    border-color: rgba(220, 90, 90, 0.30);
+
+    color: #ffc2c2;
+}
+
+.weather-status.is-done {
+    background: rgba(90, 220, 140, 0.10);
+
+    border-color: rgba(90, 220, 140, 0.30);
+
+    color: #c8f5d9;
+}
+
+.weather-fill-ae-button {
+    width: 100%;
+
+    margin-top: 10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(60, 150, 100, 0.42),
+            rgba(30, 95, 65, 0.38)
+        );
+
+    border-color: rgba(90, 200, 140, 0.30);
+}
+
+.weather-fill-ae-button:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(70, 170, 115, 0.52),
+            rgba(35, 110, 75, 0.48)
+        );
+}
+
+
+/* Кнопка сброса работы с текстом */
+
+.text-reset-button {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 0 9px;
+}
+
+.text-reset-button img {
+    width: 15px;
+    height: 15px;
+}
+
+/* Обратная связь */
+
+.mail-button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    padding: 6px;
+    background: transparent;
+    border: 0;
+    color: #9fc0ea;
+    cursor: pointer;
+}
+
+.mail-button:hover {
+    color: #ffffff;
+}
+
+.mail-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.mail-box {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+.mail-box .text-input {
+    width: 100%;
+    flex: none;
+}
+
+.mail-box .mail-text {
+    height: 90px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.mail-box .weather-status {
+    margin-top: 0;
+}
+
+/* Темы */
+
+.theme-button {
+    right: 46px;
+}
+
+.theme-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+
+.theme-swatch {
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.theme-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+}
+
+.theme-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+
+/* Руководство */
+
+.help-button {
+    right: 80px;
+}
+
+.help-box {
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.help-item {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9fb0c6;
+}
+
+.help-item b {
+    color: #d6e4f7;
+}
+
+
+/* Переключатель снега */
+
+.snow-toggle {
+    position: absolute;
+
+    left: 12px;
+
+    top: 50%;
+
+    z-index: 2;
+
+    width: 40px;
+
+    height: 22px;
+
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(120, 170, 220, 0.28);
+
+    border-radius: 11px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    background: rgba(8, 16, 28, 0.70);
+
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.snow-toggle:hover {
+    border-color: rgba(130, 185, 240, 0.55);
+}
+
+.snow-toggle-knob {
+    position: absolute;
+
+    top: 2px;
+
+    left: 2px;
+
+    width: 16px;
+
+    height: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #cfe3fa;
+
+    background: linear-gradient(180deg, #46678f, #2c4666);
+
+    transition:
+        transform 0.40s cubic-bezier(0.34, 1.45, 0.5, 1),
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.snow-toggle-knob svg {
+    width: 11px;
+
+    height: 11px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+}
+
+.snow-toggle.is-on {
+    border-color: rgba(100, 175, 255, 0.65);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(40, 100, 180, 0.55),
+            rgba(20, 60, 120, 0.55)
+        );
+
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.35),
+        0 0 12px rgba(49, 140, 255, 0.35);
+}
+
+.snow-toggle.is-on .snow-toggle-knob {
+    transform: translateX(18px);
+
+    color: #2a6fbf;
+
+    background: linear-gradient(180deg, #ffffff, #cfe6ff);
+
+    box-shadow: 0 0 10px rgba(160, 210, 255, 0.80);
+}
+
+.snow-toggle.is-on .snow-toggle-knob svg {
+    animation: flakeSpin 6s linear infinite;
+}
+
+@keyframes flakeSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Слой со снегом */
+
+.snow-overlay {
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 0.45s ease;
+}
+
+.snow-overlay.is-visible {
+    opacity: 1;
+}
+
+
+/* Обновления */
+
+.update-banner {
+    flex-shrink: 0;
+
+    margin: 8px 12px 0;
+
+    cursor: pointer;
+}
+
+.help-update {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding-top: 6px;
+
+    border-top: 1px solid rgba(120, 170, 220, 0.15);
+}
+
+.help-update-info {
+    min-width: 0;
+
+    font-size: 10px;
+
+    color: #7b8ea6;
+}
+
+.help-update-button {
+    flex-shrink: 0;
+
+    height: 24px;
+
+    padding: 0 10px;
+
+    font-size: 10px;
+}
+
+
+/* Заставка загрузки */
+
+.splash {
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 10000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(25, 100, 180, 0.26),
+            transparent 55%
+        ),
+        #05080d;
+
+    transition: opacity 0.8s ease;
+}
+
+.splash.is-hiding {
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.splash-inner {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.splash-logo {
+    position: relative;
+
+    font-size: 62px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: -4px;
+
+    color: #f4f8ff;
+
+    text-shadow:
+        0 0 26px rgba(55, 150, 255, 0.55),
+        0 0 60px rgba(20, 110, 230, 0.28);
+
+    animation:
+        splashLogoIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+        logoGlow 3.6s ease-in-out 1s infinite;
+}
+
+.splash-logo::before {
+    content: attr(data-text);
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    color: transparent;
+
+    text-shadow: none;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.95) 50%,
+            transparent 60%
+        )
+        200% 0 / 250% 100% no-repeat;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    animation: logoShine 2.6s ease-in-out 0.6s infinite;
+}
+
+.splash-logo .logo-spark.s1 {
+    top: -10px;
+
+    right: -18px;
+
+    width: 13px;
+
+    height: 13px;
+}
+
+.splash-logo .logo-spark.s2 {
+    bottom: 2px;
+
+    left: -20px;
+
+    width: 9px;
+
+    height: 9px;
+}
+
+.splash-bar {
+    position: relative;
+
+    width: 130px;
+
+    height: 3px;
+
+    margin-top: 26px;
+
+    border-radius: 3px;
+
+    background: rgba(120, 170, 220, 0.14);
+
+    animation: splashBarIn 0.8s ease 0.35s backwards;
+
+    transition: opacity 0.4s ease;
+}
+
+.splash-bar.is-done {
+    opacity: 0;
+}
+
+.splash-fill {
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 3px;
+
+    transform-origin: left center;
+
+    transform: scaleX(0);
+
+    background:
+        linear-gradient(
+            90deg,
+            #318cff,
+            #7cc4ff
+        );
+
+    box-shadow:
+        0 0 10px rgba(49, 140, 255, 0.85),
+        0 0 22px rgba(49, 140, 255, 0.40);
+
+    transition: transform 0.28s linear;
+}
+
+@keyframes splashLogoIn {
+    from {
+        opacity: 0;
+        transform: scale(0.6) translateY(10px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+@keyframes splashBarIn {
+    from {
+        opacity: 0;
+        transform: scaleX(0.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
