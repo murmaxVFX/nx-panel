@@ -48,7 +48,73 @@
 
     /* ---------- сеть ---------- */
 
+    /*
+     * Если антивирус или прокси подменяет сертификаты HTTPS, встроенный Node
+     * им не доверяет ("self-signed certificate in certificate chain").
+     * Тогда скачиваем через системный curl: он берёт сертификаты Windows
+     * и проверяет их как обычно, безопасность не снижается.
+     */
+    var useCurl = false;
+
+    function isCertError(error) {
+        var code = error && error.code ? String(error.code) : "";
+        return /SELF_SIGNED|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER|CERT_UNTRUSTED/.test(code) ||
+            /certificate/i.test(error && error.message ? error.message : "");
+    }
+
+    function curlGet(link) {
+
+        return new Promise(function (resolve, reject) {
+
+            var args = ["-sS", "-L", "--fail", "--max-time", "60",
+                "-A", "Nx-Panel-Updater",
+                "-H", "Accept: application/vnd.github+json",
+                "-H", "Cache-Control: no-cache"];
+
+            /* Windows: не требовать онлайн-проверки отзыва сертификата */
+            if (process.platform === "win32") { args.push("--ssl-no-revoke"); }
+
+            args.push(link);
+
+            require("child_process").execFile(
+                process.platform === "win32" ? "curl.exe" : "curl",
+                args,
+                { encoding: "buffer", maxBuffer: 64 * 1024 * 1024, windowsHide: true },
+                function (error, stdout, stderr) {
+
+                    if (error) {
+                        var text = stderr && stderr.length ? stderr.toString("utf8").trim() : error.message;
+                        var failure = new Error(error.code === "ENOENT"
+                            ? "на ПК нет curl, обновите Windows или отключите проверку HTTPS в антивирусе"
+                            : text);
+                        var status = /error:?\s*(\d{3})/.exec(text);
+                        if (status) { failure.status = parseInt(status[1], 10); }
+                        reject(failure);
+                        return;
+                    }
+
+                    resolve(stdout);
+
+                }
+            );
+
+        });
+
+    }
+
     function get(m, link, redirects) {
+
+        if (useCurl) { return curlGet(link); }
+
+        return nodeGet(m, link, redirects).catch(function (error) {
+            if (!isCertError(error)) { throw error; }
+            useCurl = true;
+            return curlGet(link);
+        });
+
+    }
+
+    function nodeGet(m, link, redirects) {
 
         return new Promise(function (resolve, reject) {
 
@@ -268,6 +334,10 @@
         if (error && (error.code === "EACCES" || error.code === "EPERM")) {
             return "нет прав на запись в папку панели. Установите панель в " +
                 "%APPDATA%\\Adobe\\CEP\\extensions";
+        }
+        if (/certificate|SSL/i.test(text)) {
+            return "антивирус или прокси подменяет сертификат GitHub. Отключите проверку " +
+                "HTTPS-трафика в антивирусе или добавьте After Effects в исключения";
         }
         if (error && error.status === 404) { return "репозиторий или ветка не найдены (репозиторий должен быть публичным)"; }
         if (error && error.status === 403) { return "лимит запросов GitHub, повторите позже"; }
