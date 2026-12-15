@@ -2489,14 +2489,30 @@ body {
 
     pointer-events: none;
 
-    opacity: 0.86;
+    opacity: 0.9;
 
-    transition: opacity 0.15s ease;
+    /* предпросмотр: любая иконка красится в белый, прозрачность сохраняется.
+       В композицию иконка добавляется в исходном виде. */
+    -webkit-filter: brightness(0) invert(1);
+
+    filter: brightness(0) invert(1);
+
+    transition:
+        opacity 0.15s ease,
+        filter 0.15s ease;
 }
 
 
 .icon-button:hover .icon-png {
     opacity: 1;
+
+    -webkit-filter:
+        brightness(0) invert(1)
+        drop-shadow(0 0 4px rgba(120, 190, 255, 0.75));
+
+    filter:
+        brightness(0) invert(1)
+        drop-shadow(0 0 4px rgba(120, 190, 255, 0.75));
 }
 
 
