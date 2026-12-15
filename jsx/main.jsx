@@ -5996,7 +5996,80 @@ var NxWeatherFill = (function () {
      * второго контрола нет (только иконка).
      */
 
-    function setWeatherSelectors(comp, nameWord, log, label, includeNameEffect) {
+    /*
+     * Небо по тексту облачности с сайта: "cloudy" (облачно / пасмурно,
+     * солнца нет), "partly" (малооблачно, переменная облачность,
+     * с прояснениями), "clear" (ясно) или "" (неизвестно).
+     */
+    function skyFromCloudText(cloud) {
+
+        var t = normalizeWord(cloud);
+
+        if (!t) { return ""; }
+
+        if (
+            t.indexOf("мало") !== -1 ||
+            t.indexOf("перемен") !== -1 ||
+            t.indexOf("прояснен") !== -1
+        ) {
+            return "partly";
+        }
+
+        if (t.indexOf("ясн") !== -1) { return "clear"; }
+
+        if (t.indexOf("облачн") !== -1 || t.indexOf("пасмурн") !== -1) {
+            return "cloudy";
+        }
+
+        return "";
+
+    }
+
+    function hasRainText(raw) {
+
+        var t = normalizeWord(raw);
+
+        return (
+            t.indexOf("дожд") !== -1 ||
+            t.indexOf("ливен") !== -1 ||
+            t.indexOf("ливн") !== -1
+        );
+
+    }
+
+    /*
+     * Единое место, где название погоды превращается в слово для
+     * иконки. ctx (всё необязательное):
+     *   sky       — "cloudy" | "partly" | "clear" (из данных сайта)
+     *   cloud     — текст облачности с сайта (если sky не задан)
+     *   precipRaw — исходный текст осадков ("Гроза. Ливень.")
+     *
+     * Правила:
+     *  1) «Слабый дождь» при облачном небе (облачно / пасмурно) —
+     *     иконка «Дождь», а не «Солнце-Дождь»: солнца нет.
+     *  2) «Гроза» вместе с дождём или ливнем в тексте осадков —
+     *     иконка «Гроза-Дождь».
+     *  Остальное — по обычной таблице (pickIconWord).
+     */
+    function chooseIconWord(nameWord, ctx) {
+
+        var iconWord = pickIconWord(nameWord);
+        var key = normalizeWord(nameWord);
+        var sky = (ctx && ctx.sky) || skyFromCloudText(ctx && ctx.cloud);
+
+        if (key === "слабый дождь" && sky === "cloudy") {
+            return "Дождь";
+        }
+
+        if (key === "гроза" && hasRainText(ctx && ctx.precipRaw)) {
+            return "Гроза-Дождь";
+        }
+
+        return iconWord;
+
+    }
+
+    function setWeatherSelectors(comp, nameWord, log, label, includeNameEffect, ctx) {
 
         if (!nameWord) {
 
@@ -6009,7 +6082,8 @@ var NxWeatherFill = (function () {
         nameWord = canonicalWord(nameWord);
 
         var nameIndex = pickIndex(NAME_DROPDOWN_INDEX, nameWord);
-        var iconWord = pickIconWord(nameWord);
+        var iconWord = chooseIconWord(nameWord, ctx);
+
         var iconIndex = pickIndex(ICON_DROPDOWN_INDEX, iconWord);
 
         setEffectMenuIndex(comp, ICON_EFFECT_NAME, iconIndex, log, label);
@@ -6104,7 +6178,10 @@ var NxWeatherFill = (function () {
 
         var dropdownWord = pickRegionDropdownWord(data.cloud, data.precip);
 
-        setWeatherSelectors(comp, dropdownWord, log, label, true);
+        setWeatherSelectors(
+            comp, dropdownWord, log, label, true,
+            { cloud: data.cloud, precipRaw: data.precipRaw }
+        );
 
         /* знак % после числа; если он уже есть — не дублируем */
         var humidity =
@@ -6134,7 +6211,11 @@ var NxWeatherFill = (function () {
        НЕДЕЛЯ ПО МИНСКУ
     ===================================================== */
 
-    function applyWeekDay(index, data, log) {
+    /*
+     * minsk — данные Минска из областей; передаются только для
+     * первого дня недели, у которого погода взята оттуда же.
+     */
+    function applyWeekDay(index, data, log, minsk) {
 
         var compName = "Плашка ДЕНЬ " + (index + 1);
         var comp = findCompByName(compName);
@@ -6147,7 +6228,18 @@ var NxWeatherFill = (function () {
 
         }
 
-        setWeatherSelectors(comp, data.cloudPrecip, log, compName, true);
+        var ctx = { sky: data.sky, precipRaw: data.precipRaw };
+
+        if (
+            minsk &&
+            normalizeWord(pickRegionDropdownWord(minsk.cloud, minsk.precip)) ===
+                normalizeWord(data.cloudPrecip)
+        ) {
+            ctx.cloud = minsk.cloud;
+            ctx.precipRaw = ctx.precipRaw || minsk.precipRaw;
+        }
+
+        setWeatherSelectors(comp, data.cloudPrecip, log, compName, true, ctx);
 
         /* день недели (Пн=1 ... Вс=7) — отдельный контрол плашки */
 
@@ -6227,7 +6319,10 @@ var NxWeatherFill = (function () {
 
         }
 
-        setWeatherSelectors(comp, data.cloudPrecip, log, compName, false);
+        setWeatherSelectors(
+            comp, data.cloudPrecip, log, compName, false,
+            { sky: data.sky }
+        );
 
         setLayerText(comp, "ТЕМПЕРАТУРА", data.tempDay, log, compName);
 
@@ -6281,7 +6376,10 @@ var NxWeatherFill = (function () {
 
             for (i = 0; i < data.week.length; i++) {
 
-                applyWeekDay(i, data.week[i], log);
+                applyWeekDay(
+                    i, data.week[i], log,
+                    i === 0 && data.regions ? data.regions.minsk : null
+                );
 
             }
 

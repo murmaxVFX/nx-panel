@@ -3813,12 +3813,13 @@
 
         }
 
-        if (t.indexOf("снег") !== -1) {
-
-            return WEATHER_PRECIP_WORD_SNOW;
-
+        /* "дождь со снегом", "снег с дождём" — это мокрый снег */
+        if (t.indexOf("снег") !== -1 && weatherHasRainWord(t)) {
+            return WEATHER_PRECIP_WORD_WET_SNOW;
         }
-
+        if (t.indexOf("снег") !== -1) {
+            return WEATHER_PRECIP_WORD_SNOW;
+        }
         var isLight =
             t.indexOf("слаб") !== -1 ||
             t.indexOf("небольш") !== -1 ||
@@ -3943,6 +3944,41 @@
 
     }
 
+
+    /*
+     * Слово погоды для плашки: значимые осадки, иначе состояние
+     * облачности (то же правило, что и в After Effects для плашек
+     * областей — jsx/main.jsx, pickRegionDropdownWord).
+     */
+    function weatherRegionWord(cloud, precip) {
+        var p = (precip || "").toLowerCase();
+        if (p && p.indexOf("без существенных осадков") === -1) {
+            return precip;
+        }
+        return cloud || "";
+    }
+
+    /*
+     * Первый день недели по Минску берём не со страницы недели,
+     * а из данных областей (строка «Минск»): погода на сегодня там
+     * точнее. Остальные дни недели остаются как есть. Дата
+     * (dateLabel) не меняется.
+     */
+    function weatherFirstDayFromMinskRegion(data) {
+        var minsk = data.regions && data.regions.minsk;
+        var first = data.week && data.week[0];
+        if (!minsk || !first) { return false; }
+        var word = weatherRegionWord(minsk.cloud, minsk.precip);
+        if (!word && !minsk.tempNight && !minsk.tempDay) { return false; }
+        if (word) { first.cloudPrecip = word; }
+        if (minsk.tempNight) { first.tempNight = minsk.tempNight; }
+        if (minsk.tempDay) { first.tempDay = minsk.tempDay; }
+        first.sky = weatherSkyFromWord(minsk.cloud);
+        first.precipRaw = minsk.precipRaw || "";
+        first.source = "данные областей (Минск)";
+        first.estimated = false;
+        return true;
+    }
 
     function weatherParsePrecipMm(text) {
 
@@ -4380,7 +4416,7 @@
                 wind: wind,
 
                 precip: classifyPrecipWord(split.precip, tempDayNum),
-
+                precipRaw: split.precip,
                 tempNight: tempNight,
 
                 tempDay: tempDay,
@@ -4760,6 +4796,35 @@
      * таблицу можно было дополнить.
      */
 
+    /*
+     * Состояние неба для иконок С ОСАДКАМИ (номера wi_day_N >= 10):
+     * "cloudy" — облачно без солнца, "partly" — солнце между облаками.
+     * Нужно, чтобы «Слабый дождь» при облачном небе получал иконку
+     * «Дождь», а не «Солнце-Дождь». Сайт эти иконки не подписывает,
+     * поэтому таблица заполняется по факту, например:
+     *   WEATHER_ICON_PRECIP_SKY = { 14: "cloudy", 20: "partly" };
+     * Пока номера не указаны, небо для них считается неизвестным.
+     */
+    var WEATHER_ICON_PRECIP_SKY = {};
+
+    /* слово облачности -> подсказка о небе для выбора иконки */
+    function weatherSkyFromWord(word) {
+        var t = (word || "").toLowerCase();
+        if (!t) { return ""; }
+        if (
+            t.indexOf("малооблачн") !== -1 ||
+            t.indexOf("прояснен") !== -1 ||
+            t.indexOf("перемен") !== -1
+        ) {
+            return "partly";
+        }
+        if (t.indexOf("ясн") !== -1) { return "clear"; }
+        if (t.indexOf("облачн") !== -1 || t.indexOf("пасмурн") !== -1) {
+            return "cloudy";
+        }
+        return "";
+    }
+
     var WEATHER_ICON_SKY_WORD = {
 
         1: "Ясно",
@@ -4789,15 +4854,11 @@
             : null;
 
         if (byText) {
-
             return {
-
                 word: byText,
-
+                sky: weatherSkyFromWord(d.iconText),
                 source: "подпись «" + d.iconText + "»"
-
             };
-
         }
 
         var mm = weatherParsePrecipMm(d.precipText);
@@ -4808,11 +4869,9 @@
         if (num !== null) {
 
             if (WEATHER_ICON_SKY_WORD.hasOwnProperty(num) && mm < 5) {
-
                 return {
-
                     word: WEATHER_ICON_SKY_WORD[num],
-
+                    sky: weatherSkyFromWord(WEATHER_ICON_SKY_WORD[num]),
                     source: "иконка " + d.iconCode + " (небо)"
 
                 };
@@ -4820,11 +4879,9 @@
             }
 
             if (num >= 10 && mm > 0) {
-
                 return {
-
                     word: classifyCombinedWeatherWord(mm, tempMaxNum),
-
+                    sky: WEATHER_ICON_PRECIP_SKY[num] || "",
                     source: "иконка " + d.iconCode + " (осадки, " + mm + " мм)"
 
                 };
@@ -4911,17 +4968,12 @@
                 dateLabel: formatRuDateLabel(d.day, d.month),
 
                 cloudPrecip: w.word,
-
+                sky: w.sky || "",
                 tempNight: d.tempMin || "",
-
                 tempDay: d.tempMax || "",
-
                 source: w.source
-
             };
-
         });
-
         /*
          * Не хватает дней до конца недели (обычно — ровно
          * одного последнего) — достраиваем по среднему
@@ -4971,17 +5023,12 @@
                 month: d.month,
 
                 cloudPrecip: w.word,
-
+                sky: w.sky || "",
                 tempNight: d.tempMin || "",
-
                 tempDay: d.tempMax || "",
-
                 source: w.source
-
             };
-
         });
-
         var i;
 
         for (i = 0; i < mapped.length; i++) {
@@ -4992,13 +5039,10 @@
             ) {
 
                 return {
-
                     cloudPrecip: mapped[i].cloudPrecip,
-
+                    sky: mapped[i].sky,
                     tempDay: mapped[i].tempDay,
-
                     source: mapped[i].source
-
                 };
 
             }
@@ -5765,6 +5809,31 @@
      * погоду": видно город/день и какое именно поле.
      */
 
+    /*
+     * Нестыковки внутри одной плашки (одно предупреждение на плашку):
+     * осадки не по сезону, осадки при ясном небе.
+     */
+    function weatherConsistencyWarning(label, word, sky, tempDay) {
+        var w = (word || "").toLowerCase();
+        var t = weatherParseTempNumber(tempDay);
+        var isRain = w === "дождь" || w === "слабый дождь";
+        var isPrecip = isRain || w === "гроза" || w === "снег" || w === "мокрый снег";
+        if (isPrecip && sky === "clear") {
+            return label + ": осадки («" + word + "») при ясном небе — проверьте.";
+        }
+        if (typeof t !== "number") { return ""; }
+        if (isRain && t <= -2) {
+            return label + ": «" + word + "» при " + tempDay + " днём — возможно, снег.";
+        }
+        if (w === "снег" && t >= 5) {
+            return label + ": «снег» при " + tempDay + " днём — проверьте.";
+        }
+        if (w === "мокрый снег" && (t >= 6 || t <= -4)) {
+            return label + ": «мокрый снег» при " + tempDay + " днём — проверьте.";
+        }
+        return "";
+    }
+
     function weatherValidateData(data) {
 
         var out = [];
@@ -5780,16 +5849,18 @@
             ];
 
             fields.forEach(function (f) {
-
                 var v = r[f[0]];
-
                 if (v === undefined || v === null || v === "") {
-
                     out.push(region.name + ": нет значения — " + f[1] + ".");
-
                 }
-
             });
+            var rw = weatherConsistencyWarning(
+                region.name,
+                weatherRegionWord(r.cloud, r.precip),
+                weatherSkyFromWord(r.cloud),
+                r.tempDay
+            );
+            if (rw) { out.push(rw); }
 
         });
 
@@ -5800,13 +5871,17 @@
             var w = data.week[i];
 
             if (!w || !w.tempNight || !w.tempDay || !w.cloudPrecip) {
-
                 out.push(
                     "Неделя, день " + (i + 1) +
                     (w && w.dateLabel ? " (" + w.dateLabel + ")" : "") +
                     ": есть пустые поля."
                 );
-
+            } else if (i > 0) {
+                var ww = weatherConsistencyWarning(
+                    "Неделя, день " + (i + 1) + " (" + w.dateLabel + ")",
+                    w.cloudPrecip, w.sky, w.tempDay
+                );
+                if (ww) { out.push(ww); }
             }
 
         }
@@ -5999,6 +6074,15 @@
 
                     data.week = parseMinskWeek(doc, baseDate, 6);
 
+                    if (weatherFirstDayFromMinskRegion(data)) {
+
+                        notes.push(
+                            "Минск, неделя, день 1: данные взяты из " +
+                            "погоды областей."
+                        );
+
+                    }
+
                     var estimatedDays = data.week.filter(function (d) {
 
                         return d.estimated;
@@ -6087,7 +6171,8 @@
                 return {
                     buffer: buffer,
                     baseDate: baseDate,
-                    warnings: warnings
+                    warnings: warnings,
+                    data: data
                 };
 
             });
@@ -6238,6 +6323,50 @@
     }
 
 
+    /*
+     * В .docx хранятся только слова, а для выбора иконки нужны ещё
+     * состояние неба и исходный текст осадков (есть только при
+     * прямой заливке, пока данные свежие). Добавляем их к данным,
+     * прочитанным из документа.
+     */
+    function mergeWeatherHints(parsed, collected) {
+
+        if (!parsed || !collected) { return parsed; }
+
+        var key, i;
+
+        for (key in parsed.regions) {
+            if (
+                parsed.regions.hasOwnProperty(key) &&
+                collected.regions && collected.regions[key]
+            ) {
+                parsed.regions[key].precipRaw =
+                    collected.regions[key].precipRaw || "";
+            }
+        }
+
+        for (i = 0; i < parsed.week.length; i++) {
+            var cw = collected.week && collected.week[i];
+            if (cw) {
+                parsed.week[i].sky = cw.sky || "";
+                parsed.week[i].precipRaw = cw.precipRaw || "";
+            }
+        }
+
+        for (key in parsed.europe) {
+            if (
+                parsed.europe.hasOwnProperty(key) &&
+                collected.europe && collected.europe[key]
+            ) {
+                parsed.europe[key].sky = collected.europe[key].sky || "";
+            }
+        }
+
+        return parsed;
+
+    }
+
+
     /* "Заполнить погоду": сбор и сразу AE, без файла на диске */
 
     function runWeatherFillNow() {
@@ -6260,7 +6389,10 @@
                 /* разбор из памяти — тем же кодом, что и из файла */
 
                 applyWeatherToAe(
-                    readWeatherDataFromBuffer(result.buffer),
+                    mergeWeatherHints(
+                        readWeatherDataFromBuffer(result.buffer),
+                        result.data
+                    ),
                     result.warnings
                 );
 
